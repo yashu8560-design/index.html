@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Proposal</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #fff0f5;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(255, 20, 147, 0.1);
+        }
+        h1 {
+            color: #ff4081;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+        .name {
+            color: #ff4081;
+            font-weight: bold;
+            font-size: 22px;
+        }
+        .buttons-container {
+            position: relative;
+            height: 200px;
+            margin: 40px 0;
+        }
+        .button {
+            padding: 15px 40px;
+            font-size: 20px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            position: absolute;
+        }
+        .yes-btn {
+            background-color: #ff4081;
+            color: white;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 50px;
+        }
+        .yes-btn:hover {
+            background-color: #e91e63;
+            transform: translateX(-50%) scale(1.1);
+        }
+        .no-btn {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+        .heart {
+            color: #ff4081;
+            font-size: 40px;
+            margin: 20px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .message {
+            display: none;
+            color: #ff4081;
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💌 Valentine's Proposal 💌</h1>
+        <p>Dear <span class="name" id="recipientName">[Name]</span>,</p>
+        <p>I have something special to ask you...</p>
+        
+        <div class="heart">❤️</div>
+        
+        <p>Will you be my Valentine?</p>
+        
+        <div class="buttons-container">
+            <button class="button yes-btn" id="yesBtn">YES!</button>
+            <button class="button no-btn" id="noBtn">No</button>
+        </div>
+        
+        <div id="successMessage" class="message">
+            Yay! You made me the happiest person! 💖
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const buttonsContainer = document.querySelector('.buttons-container');
+            const successMessage = document.getElementById('successMessage');
+            const recipientName = document.getElementById('recipientName');
+            
+            // Get name from URL parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            const name = urlParams.get('name') || 'My Love';
+            recipientName.textContent = name;
+            
+            // Function to move the "No" button randomly
+            function moveNoButton() {
+                const containerRect = buttonsContainer.getBoundingClientRect();
+                const btnRect = noBtn.getBoundingClientRect();
+                
+                // Calculate random position within container
+                const maxX = containerRect.width - btnRect.width;
+                const maxY = containerRect.height - btnRect.height;
+                
+                const randomX = Math.floor(Math.random() * maxX);
+                const randomY = Math.floor(Math.random() * maxY);
+                
+                // Position the button
+                noBtn.style.left = randomX + 'px';
+                noBtn.style.top = randomY + 'px';
+                
+                // Change button text randomly
+                const noTexts = ['No', 'Are you sure?', 'Maybe?', 'Think again!', 'Really?'];
+                noBtn.textContent = noTexts[Math.floor(Math.random() * noTexts.length)];
+            }
+            
+            // Yes button click handler
+            yesBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                successMessage.style.display = 'block';
+                noBtn.style.display = 'none';
+                
+                // Change yes button text and make it bigger
+                yesBtn.textContent = 'YAY! 💖';
+                yesBtn.style.fontSize = '24px';
+                yesBtn.style.padding = '20px 50px';
+                yesBtn.style.backgroundColor = '#ff1493';
+                
+                // Optional: Redirect to a success page
+                // window.location.href = 'success.html?name=' + encodeURIComponent(name);
+            });
+            
+            // No button click handler
+            noBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                moveNoButton();
+            });
+            
+            // Initialize with a random position
+            moveNoButton();
+            
+            // Make No button harder to click by moving when hovered
+            noBtn.addEventListener('mouseover', function() {
+                // 50% chance to move on hover
+                if (Math.random() > 0.5) {
+                    moveNoButton();
+                }
+            });
+            
+            // Touch support for mobile devices
+            noBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                moveNoButton();
+            });
+        });
+    </script>
+</body>
+</html>
